@@ -2,31 +2,20 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import type { Cell, CellValue } from './sudoku.model';
 import { GameStore } from './game.store';
 
+const ARROW_DELTAS: Readonly<Record<string, readonly [number, number]>> = {
+  ArrowUp: [-1, 0],
+  ArrowDown: [1, 0],
+  ArrowLeft: [0, -1],
+  ArrowRight: [0, 1],
+};
+
+const ERASE_KEYS: ReadonlySet<string> = new Set(['0', 'Backspace', 'Delete']);
+
+const clamp = (n: number): number => Math.min(8, Math.max(0, n));
+
 @Component({
   selector: 'app-sudoku-board',
-  template: `
-    @for (row of store.board(); track $index; let r = $index) {
-      @for (cell of row; track $index; let c = $index) {
-        <button
-          type="button"
-          class="cell"
-          [class.given]="cell.given"
-          [class.selected]="isSelected(r, c)"
-          [class.related]="isRelated(r, c)"
-          [class.conflict]="isConflict(r, c)"
-          [class.row-divider]="r % 3 === 0 && r > 0"
-          [class.col-divider]="c % 3 === 0 && c > 0"
-          [attr.aria-label]="cellLabel(cell, r, c)"
-          [attr.aria-selected]="isSelected(r, c)"
-          [attr.aria-invalid]="isConflict(r, c) || null"
-          [attr.aria-readonly]="cell.given || null"
-          (click)="store.select(r, c)"
-        >
-          {{ cell.value || '' }}
-        </button>
-      }
-    }
-  `,
+  templateUrl: './sudoku-board.html',
   styleUrl: './sudoku-board.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -78,46 +67,33 @@ export class SudokuBoard {
   }
 
   protected onKeyDown(event: KeyboardEvent): void {
-    const sel = this.store.selected();
-    const arrowKeys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'] as const;
+    if (this.handleNavigation(event)) return;
+    this.handleInput(event);
+  }
 
+  private handleNavigation(event: KeyboardEvent): boolean {
+    const delta = ARROW_DELTAS[event.key];
+    if (!delta) return false;
+    event.preventDefault();
+    const sel = this.store.selected();
     if (sel === null) {
-      if ((arrowKeys as readonly string[]).includes(event.key)) {
-        event.preventDefault();
-        this.store.select(0, 0);
-      }
+      this.store.select(0, 0);
+      return true;
+    }
+    this.store.select(clamp(sel[0] + delta[0]), clamp(sel[1] + delta[1]));
+    return true;
+  }
+
+  private handleInput(event: KeyboardEvent): void {
+    if (this.store.selected() === null) return;
+    if (ERASE_KEYS.has(event.key)) {
+      event.preventDefault();
+      this.store.erase();
       return;
     }
-
-    const [r, c] = sel;
-    switch (event.key) {
-      case 'ArrowUp':
-        event.preventDefault();
-        this.store.select(Math.max(0, r - 1), c);
-        return;
-      case 'ArrowDown':
-        event.preventDefault();
-        this.store.select(Math.min(8, r + 1), c);
-        return;
-      case 'ArrowLeft':
-        event.preventDefault();
-        this.store.select(r, Math.max(0, c - 1));
-        return;
-      case 'ArrowRight':
-        event.preventDefault();
-        this.store.select(r, Math.min(8, c + 1));
-        return;
-      case '0':
-      case 'Backspace':
-      case 'Delete':
-        event.preventDefault();
-        this.store.erase();
-        return;
-      default:
-        if (/^[1-9]$/.test(event.key)) {
-          event.preventDefault();
-          this.store.setValue(Number(event.key) as CellValue);
-        }
+    if (/^[1-9]$/.test(event.key)) {
+      event.preventDefault();
+      this.store.setValue(Number(event.key) as CellValue);
     }
   }
 }

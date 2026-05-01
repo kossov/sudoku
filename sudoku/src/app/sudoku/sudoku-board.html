@@ -1,0 +1,21 @@
+@for (row of store.board(); track $index; let r = $index) {
+  @for (cell of row; track $index; let c = $index) {
+    <button
+      type="button"
+      class="cell"
+      [class.given]="cell.given"
+      [class.selected]="isSelected(r, c)"
+      [class.related]="isRelated(r, c)"
+      [class.conflict]="isConflict(r, c)"
+      [class.row-divider]="r % 3 === 0 && r > 0"
+      [class.col-divider]="c % 3 === 0 && c > 0"
+      [attr.aria-label]="cellLabel(cell, r, c)"
+      [attr.aria-selected]="isSelected(r, c)"
+      [attr.aria-invalid]="isConflict(r, c) || null"
+      [attr.aria-readonly]="cell.given || null"
+      (click)="store.select(r, c)"
+    >
+      {{ cell.value || '' }}
+    </button>
+  }
+}

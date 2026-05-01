@@ -1,0 +1,34 @@
+<label class="field">
+  <span class="field__label">Difficulty</span>
+  <select [formControl]="difficulty" class="select">
+    <option value="easy">Easy</option>
+    <option value="medium">Medium</option>
+    <option value="hard">Hard</option>
+    <option value="random">Random</option>
+  </select>
+</label>
+
+<button
+  type="button"
+  class="btn btn--primary"
+  [disabled]="store.loading()"
+  (click)="onNewGame()"
+>
+  New game
+</button>
+<button
+  type="button"
+  class="btn"
+  [disabled]="store.loading()"
+  (click)="store.validate()"
+>
+  Validate
+</button>
+<button
+  type="button"
+  class="btn"
+  [disabled]="store.loading()"
+  (click)="store.solve()"
+>
+  Solve
+</button>

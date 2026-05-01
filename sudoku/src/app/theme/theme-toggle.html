@@ -1,0 +1,10 @@
+@let isDark = theme.resolved() === 'dark';
+<button
+  type="button"
+  class="theme-toggle"
+  [attr.aria-label]="'Switch to ' + (isDark ? 'light' : 'dark') + ' theme'"
+  [attr.aria-pressed]="isDark"
+  (click)="theme.toggle()"
+>
+  {{ isDark ? '☀' : '☾' }}
+</button>

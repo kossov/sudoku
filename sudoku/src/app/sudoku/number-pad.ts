@@ -6,29 +6,7 @@ const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const satisfies readonly CellValue
 
 @Component({
   selector: 'app-number-pad',
-  template: `
-    @for (digit of digits; track digit) {
-      <button
-        type="button"
-        class="key"
-        [class.active]="digit === activeDigit()"
-        [disabled]="!canEdit()"
-        [attr.aria-label]="'Enter ' + digit"
-        (click)="store.setValue(digit)"
-      >
-        {{ digit }}
-      </button>
-    }
-    <button
-      type="button"
-      class="key key--erase"
-      [disabled]="!canEdit()"
-      aria-label="Erase selected cell"
-      (click)="store.erase()"
-    >
-      ⌫
-    </button>
-  `,
+  templateUrl: './number-pad.html',
   styleUrl: './number-pad.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { role: 'group', 'aria-label': 'Number pad' },
