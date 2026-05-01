@@ -4,6 +4,7 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'play' },
   {
     path: 'play',
-    loadComponent: () => import('./play/play.placeholder').then((m) => m.PlayPlaceholder),
+    title: 'Sudoku — Play',
+    loadComponent: () => import('./play/play').then((m) => m.PlayPage),
   },
 ];
