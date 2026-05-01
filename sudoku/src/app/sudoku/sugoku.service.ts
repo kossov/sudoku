@@ -1,6 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { Observable, defer, finalize, map } from 'rxjs';
+import type { Observable} from 'rxjs';
+import { defer, finalize, map } from 'rxjs';
 import type { Board, Difficulty } from './sudoku.model';
 import { parseBoard } from './sudoku.logic';
 
@@ -21,9 +22,7 @@ interface ValidateResponse {
 }
 
 const FORM_HEADERS = { 'Content-Type': 'application/x-www-form-urlencoded' } as const;
-const REAL_DIFFICULTIES = ['easy', 'medium', 'hard'] as const satisfies ReadonlyArray<
-  Exclude<Difficulty, 'random'>
->;
+const REAL_DIFFICULTIES = ['easy', 'medium', 'hard'] as const satisfies readonly Exclude<Difficulty, 'random'>[];
 
 @Injectable({ providedIn: 'root' })
 export class SugokuApiService {
