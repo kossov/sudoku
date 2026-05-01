@@ -1,37 +1,28 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { GameStore } from '../sudoku/game.store';
+import { GameStore, type GameStatus } from '../sudoku/game.store';
 import { SudokuBoard } from '../sudoku/sudoku-board';
 import { NumberPad } from '../sudoku/number-pad';
 import { Toolbar } from '../sudoku/toolbar';
+import { ThemeToggle } from '../theme/theme-toggle';
+
+const STATUS_MESSAGES: Readonly<Record<GameStatus, string>> = {
+  idle: '',
+  loading: 'Loading puzzle…',
+  playing: '',
+  solved: '🎉 Solved!',
+  broken: 'Not yet — keep going.',
+  error: 'Something went wrong. Try again.',
+};
 
 @Component({
   selector: 'app-play',
-  imports: [Toolbar, SudokuBoard, NumberPad],
-  template: `
-    <h1 class="title">Sudoku</h1>
-    <app-toolbar />
-    <app-sudoku-board />
-    <app-number-pad />
-    <p class="status" role="status" aria-live="polite">{{ statusMessage() }}</p>
-  `,
+  imports: [Toolbar, SudokuBoard, NumberPad, ThemeToggle],
+  templateUrl: './play.html',
   styleUrl: './play.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlayPage {
   private readonly store = inject(GameStore);
 
-  protected readonly statusMessage = computed(() => {
-    switch (this.store.status()) {
-      case 'loading':
-        return 'Loading puzzle…';
-      case 'solved':
-        return '🎉 Solved!';
-      case 'broken':
-        return 'Not yet — keep going.';
-      case 'error':
-        return 'Something went wrong. Try again.';
-      default:
-        return '';
-    }
-  });
+  protected readonly statusMessage = computed(() => STATUS_MESSAGES[this.store.status()]);
 }

@@ -1,0 +1,21 @@
+@for (digit of digits; track digit) {
+  <button
+    type="button"
+    class="key"
+    [class.active]="digit === activeDigit()"
+    [disabled]="!canEdit()"
+    [attr.aria-label]="'Enter ' + digit"
+    (click)="store.setValue(digit)"
+  >
+    {{ digit }}
+  </button>
+}
+<button
+  type="button"
+  class="key key--erase"
+  [disabled]="!canEdit()"
+  aria-label="Erase selected cell"
+  (click)="store.erase()"
+>
+  ⌫
+</button>

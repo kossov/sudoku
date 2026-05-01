@@ -1,0 +1,22 @@
+:host {
+  display: inline-flex;
+}
+
+.theme-toggle {
+  appearance: none;
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: 1.1rem;
+  width: var(--tap-target);
+  min-height: var(--tap-target);
+  padding-inline: 0;
+  cursor: pointer;
+  transition: background 80ms ease;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-alt);
+}
