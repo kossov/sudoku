@@ -1,0 +1,47 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: min(90vmin, 32rem);
+  justify-content: center;
+}
+
+.key {
+  appearance: none;
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  flex: 1 1 calc((100% - 4 * var(--space-2)) / 5);
+  min-width: var(--tap-target);
+  min-height: var(--tap-target);
+  cursor: pointer;
+  transition: background 80ms ease, transform 80ms ease;
+}
+
+.key:hover:not(:disabled) {
+  background: var(--surface-alt);
+}
+
+.key:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.key.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+}
+
+.key:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.key--erase {
+  font-size: 1.25rem;
+}
