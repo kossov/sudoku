@@ -22,7 +22,6 @@ interface ValidateResponse {
 }
 
 const FORM_HEADERS = { 'Content-Type': 'application/x-www-form-urlencoded' } as const;
-const REAL_DIFFICULTIES = ['easy', 'medium', 'hard'] as const satisfies readonly Exclude<Difficulty, 'random'>[];
 
 @Injectable({ providedIn: 'root' })
 export class SugokuApiService {
@@ -33,13 +32,9 @@ export class SugokuApiService {
   readonly loading = computed(() => this.inFlight() > 0);
 
   board(difficulty: Difficulty): Observable<Board> {
-    const resolved =
-      difficulty === 'random'
-        ? REAL_DIFFICULTIES[Math.floor(Math.random() * REAL_DIFFICULTIES.length)]
-        : difficulty;
     return this.withLoading(() =>
       this.http
-        .get<BoardResponse>(`${this.base}/board`, { params: { difficulty: resolved } })
+        .get<BoardResponse>(`${this.base}/board`, { params: { difficulty } })
         .pipe(map((r) => parseBoard(r.board))),
     );
   }
