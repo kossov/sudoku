@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import type { CellValue } from './sudoku.model';
 import { GameStore } from './game.store';
 
-const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const satisfies ReadonlyArray<CellValue>;
+const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const satisfies readonly CellValue[];
 
 @Component({
   selector: 'app-number-pad',

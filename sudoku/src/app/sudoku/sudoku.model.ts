@@ -7,6 +7,6 @@ export interface Cell {
   readonly given: boolean;
 }
 
-export type Board = ReadonlyArray<ReadonlyArray<Cell>>;
+export type Board = readonly (readonly Cell[])[];
 
 export type CellCoord = readonly [row: number, col: number];

@@ -10,7 +10,7 @@ function asCellValue(n: number): CellValue {
   return n as CellValue;
 }
 
-export function parseBoard(raw: ReadonlyArray<ReadonlyArray<number>>): Board {
+export function parseBoard(raw: readonly (readonly number[])[]): Board {
   if (raw.length !== SIZE) {
     throw new RangeError(`Board must have ${SIZE} rows, got ${raw.length}`);
   }
@@ -31,11 +31,11 @@ export function setCell(board: Board, row: number, col: number, value: CellValue
   );
 }
 
-export function findConflicts(board: Board, row: number, col: number): ReadonlyArray<CellCoord> {
+export function findConflicts(board: Board, row: number, col: number): readonly CellCoord[] {
   const value = board[row][col].value;
   if (value === 0) return [];
 
-  const out: Array<CellCoord> = [];
+  const out: CellCoord[] = [];
   const seen = new Set<number>();
   const push = (r: number, c: number): void => {
     if (r === row && c === col) return;

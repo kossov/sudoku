@@ -82,7 +82,7 @@ export class SudokuBoard {
     const arrowKeys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'] as const;
 
     if (sel === null) {
-      if ((arrowKeys as ReadonlyArray<string>).includes(event.key)) {
+      if ((arrowKeys as readonly string[]).includes(event.key)) {
         event.preventDefault();
         this.store.select(0, 0);
       }
